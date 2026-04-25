@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Todo CRUD API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "List All Todos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/todos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos"]
+        }
+      }
+    },
+    {
+      "name": "Get Todo by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/todos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos", "1"]
+        }
+      }
+    },
+    {
+      "name": "Create Todo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/todos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Spring Boot\",\n  \"description\": \"Membuat CRUD API dengan PostgreSQL\",\n  \"completed\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Todo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/todos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos", "1"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Spring Boot\",\n  \"description\": \"Sudah selesai belajar CRUD API\",\n  \"completed\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Todo",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/todos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos", "1"]
+        }
+      }
+    }
+  ]
+}

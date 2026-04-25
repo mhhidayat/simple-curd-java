@@ -44,6 +44,7 @@ simple-curd-java/
 ### Prasyarat
 
 Pastikan sudah terinstall:
+
 - [Java 21+](https://www.oracle.com/java/technologies/downloads/)
 - [Maven](https://maven.apache.org/) — `brew install maven`
 - [PostgreSQL](https://www.postgresql.org/) — `brew install postgresql@16`
@@ -51,7 +52,7 @@ Pastikan sudah terinstall:
 ### 1. Clone / Download Project
 
 ```sh
-git clone <url-repository>
+git clone https://github.com/mhhidayat/simple-curd-java
 cd simple-curd-java
 ```
 
@@ -96,13 +97,13 @@ Aplikasi akan berjalan di `http://localhost:8080`. Tabel `todos` akan dibuat oto
 
 Base URL: `http://localhost:8080`
 
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| `GET` | `/api/todos` | Ambil semua todo |
-| `GET` | `/api/todos/{id}` | Ambil todo berdasarkan ID |
-| `POST` | `/api/todos` | Buat todo baru |
-| `PUT` | `/api/todos/{id}` | Update todo |
-| `DELETE` | `/api/todos/{id}` | Hapus todo |
+| Method   | Endpoint          | Deskripsi                 |
+| -------- | ----------------- | ------------------------- |
+| `GET`    | `/api/todos`      | Ambil semua todo          |
+| `GET`    | `/api/todos/{id}` | Ambil todo berdasarkan ID |
+| `POST`   | `/api/todos`      | Buat todo baru            |
+| `PUT`    | `/api/todos/{id}` | Update todo               |
+| `DELETE` | `/api/todos/{id}` | Hapus todo                |
 
 ### Request Body (POST / PUT)
 
@@ -114,15 +115,16 @@ Base URL: `http://localhost:8080`
 }
 ```
 
-| Field | Tipe | Wajib | Keterangan |
-|-------|------|-------|------------|
-| `title` | `string` | Ya | Judul todo, maks 255 karakter |
-| `description` | `string` | Tidak | Deskripsi todo |
-| `completed` | `boolean` | Tidak | Status selesai, default `false` |
+| Field         | Tipe      | Wajib | Keterangan                      |
+| ------------- | --------- | ----- | ------------------------------- |
+| `title`       | `string`  | Ya    | Judul todo, maks 255 karakter   |
+| `description` | `string`  | Tidak | Deskripsi todo                  |
+| `completed`   | `boolean` | Tidak | Status selesai, default `false` |
 
 ### Contoh Response
 
 **GET /api/todos**
+
 ```json
 [
   {
@@ -137,6 +139,7 @@ Base URL: `http://localhost:8080`
 ```
 
 **POST /api/todos** — `201 Created`
+
 ```json
 {
   "id": 1,
@@ -153,6 +156,7 @@ Base URL: `http://localhost:8080`
 ### Response Error
 
 **404 Not Found**
+
 ```json
 {
   "timestamp": "2026-04-25T10:00:00Z",
@@ -163,6 +167,7 @@ Base URL: `http://localhost:8080`
 ```
 
 **400 Bad Request** (validasi gagal)
+
 ```json
 {
   "timestamp": "2026-04-25T10:00:00Z",
@@ -182,6 +187,7 @@ Base URL: `http://localhost:8080`
 File `todo-api.postman_collection.json` sudah tersedia di root project dan siap diimport ke Postman.
 
 **Cara import:**
+
 1. Buka Postman
 2. Klik tombol **Import** di pojok kiri atas
 3. Pilih file `todo-api.postman_collection.json`
@@ -195,11 +201,11 @@ Collection mencakup seluruh endpoint: List, Get by ID, Create, Update, dan Delet
 
 Tabel `todos` dibuat otomatis oleh Hibernate:
 
-| Kolom | Tipe | Keterangan |
-|-------|------|------------|
-| `id` | `BIGSERIAL` | Primary key, auto increment |
-| `title` | `VARCHAR(255)` | Judul todo |
-| `description` | `TEXT` | Deskripsi todo |
-| `completed` | `BOOLEAN` | Status selesai |
-| `created_at` | `TIMESTAMP` | Waktu dibuat |
-| `updated_at` | `TIMESTAMP` | Waktu terakhir diubah |
+| Kolom         | Tipe           | Keterangan                  |
+| ------------- | -------------- | --------------------------- |
+| `id`          | `BIGSERIAL`    | Primary key, auto increment |
+| `title`       | `VARCHAR(255)` | Judul todo                  |
+| `description` | `TEXT`         | Deskripsi todo              |
+| `completed`   | `BOOLEAN`      | Status selesai              |
+| `created_at`  | `TIMESTAMP`    | Waktu dibuat                |
+| `updated_at`  | `TIMESTAMP`    | Waktu terakhir diubah       |
